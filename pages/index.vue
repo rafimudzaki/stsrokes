@@ -183,6 +183,12 @@
         </div>
       </div>
     </section>
+
+    <!-- Before/After Showcase -->
+    <HomeBeforeAfter />
+
+    <!-- FAQ Section -->
+    <HomeFaq />
   </div>
 </template>
 

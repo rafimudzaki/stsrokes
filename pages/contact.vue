@@ -65,11 +65,6 @@
               {{ isSubmitting ? 'Sending...' : 'Send Message' }}
             </button>
           </form>
-          <Transition name="fade">
-            <div v-if="submitted" class="mt-6 bg-dark-800 border border-green-600 text-green-400 px-6 py-4 rounded-sm text-center font-bold">
-              ✓ Message sent! We'll get back to you soon.
-            </div>
-          </Transition>
         </div>
       </div>
     </section>
@@ -77,6 +72,11 @@
 </template>
 
 <script setup lang="ts">
+import { ref, reactive } from 'vue'
+import { useToast } from '~/composables/useToast'
+
+const { success } = useToast()
+
 const form = reactive({
   name: '',
   email: '',
@@ -85,29 +85,16 @@ const form = reactive({
 })
 
 const isSubmitting = ref(false)
-const submitted = ref(false)
 
 const submitForm = async () => {
   isSubmitting.value = true
   await new Promise(resolve => setTimeout(resolve, 1000))
   isSubmitting.value = false
-  submitted.value = true
+  success('Message sent! We\'ll get back to you soon.')
   form.name = ''
   form.email = ''
   form.subject = ''
   form.message = ''
-  setTimeout(() => {
-    submitted.value = false
-  }, 5000)
 }
 </script>
 
-<style scoped>
-.fade-enter-active, .fade-leave-active {
-  transition: opacity 0.3s ease;
-}
-
-.fade-enter-from, .fade-leave-to {
-  opacity: 0;
-}
-</style>
